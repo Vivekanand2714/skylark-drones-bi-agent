@@ -1,0 +1,9 @@
+{
+  "name": "skylark-monday-bi-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temporary utilities for the Skylark Drones monday.com BI agent submission.",
+  "dependencies": {
+    "localtunnel": "^2.0.2"
+  }
+}

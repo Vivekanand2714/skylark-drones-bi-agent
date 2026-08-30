@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skylark Drones BI Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero-grid">
+        <section class="hero">
+          <p class="eyebrow">Skylark Drones</p>
+          <h1>The Monday Command Room.</h1>
+          <p class="lede">
+            A founder-facing BI agent that turns messy monday.com boards into pipeline intelligence, execution
+            signals, and leadership-ready updates.
+          </p>
+          <div class="hero-actions">
+            <button id="pulseBtn">Load Board Pulse</button>
+            <button id="connectionBtn" class="ghost">Test Connection</button>
+            <button id="leadershipBtn" class="ghost">Create Leadership Update</button>
+          </div>
+          <div class="prompt-strip">
+            <button class="prompt-chip">How's our pipeline looking for energy sector this quarter?</button>
+            <button class="prompt-chip">What revenue is at risk from slipping deals?</button>
+            <button class="prompt-chip">Where do operations and sales look misaligned?</button>
+          </div>
+        </section>
+        <aside class="mission-card">
+          <h2>What makes this useful</h2>
+          <ul>
+            <li>Reads live monday.com boards</li>
+            <li>Normalizes messy fields into analyst-friendly tables</li>
+            <li>Shows KPI pulse, caveats, SQL, and executive summaries</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="layout">
+        <section class="panel pulse-panel">
+          <div class="section-head">
+            <h2>Board Pulse</h2>
+            <p class="hint">Live overview of your connected boards.</p>
+          </div>
+          <div id="pulseCards" class="pulse-cards"></div>
+        </section>
+
+        <section class="panel config-panel">
+          <div class="section-head">
+            <h2>Advanced Override</h2>
+            <p class="hint">Admin-only fallback for testing a different workspace or model key.</p>
+          </div>
+          <div class="grid">
+            <label><span>OpenAI API Key</span><input id="openai_api_key" type="password" /></label>
+            <label><span>OpenAI Model</span><input id="openai_model" type="text" value="gpt-5-mini" /></label>
+            <label><span>monday API Token</span><input id="monday_api_token" type="password" /></label>
+            <label><span>monday API Version</span><input id="monday_api_version" type="text" value="2026-04" /></label>
+            <label><span>Deals Board ID</span><input id="deals_board_id" type="text" /></label>
+            <label><span>Work Orders Board ID</span><input id="work_orders_board_id" type="text" /></label>
+          </div>
+          <div class="connection-note">
+            <p>The default demo should use server-side credentials so visitors can ask questions without entering keys.</p>
+            <p>Use these fields only for local testing or to override the default workspace and model configuration. If AI answers are unavailable, paste your own OpenAI API key here and continue asking questions.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="section-head">
+          <h2>Connected Board Details</h2>
+          <p class="hint">Live board identity, row counts, and detected business fields.</p>
+        </div>
+        <div id="boardDetails" class="schema-grid"></div>
+      </section>
+
+      <section class="panel schema-panel">
+        <div class="section-head">
+          <h2>Suggested monday Board Design</h2>
+          <p class="hint">Aligned to the provided sample PDFs.</p>
+        </div>
+        <div class="schema-grid">
+          <article class="schema-card">
+            <h3>Deals Board</h3>
+            <p>`Deal Name` as item name</p>
+            <p>`Owner code` - text or people proxy</p>
+            <p>`Client Code` - text</p>
+            <p>`Deal Status` - status</p>
+            <p>`Close Date (A)` - date</p>
+            <p>`Closure Probability` - status or dropdown</p>
+          </article>
+          <article class="schema-card">
+            <h3>Work Orders Board</h3>
+            <p>`Deal name masked` as item name</p>
+            <p>`Customer Name Code` - text</p>
+            <p>`Serial #` - text</p>
+            <p>`Nature of Work` - dropdown or status</p>
+            <p>`Last executed month of recurring project` - text</p>
+            <p>`Execution Status` - status</p>
+            <p>`Data Delivery Date` - date</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="chat-header">
+          <h2>Ask the Agent</h2>
+          <p class="hint">Founder-style questions, not SQL.</p>
+        </div>
+        <div class="question-bank">
+          <button class="question-chip">How is our overall pipeline looking this quarter?</button>
+          <button class="question-chip">How is our pipeline looking for the energy sector this quarter?</button>
+          <button class="question-chip">What revenue is at risk from open and on hold deals?</button>
+          <button class="question-chip">Which work orders are ongoing, not started, or paused right now?</button>
+          <button class="question-chip">Compare sector mix across deals and work orders.</button>
+          <button class="question-chip">Prepare a leadership update for this week.</button>
+        </div>
+        <div class="chat-note">
+          <p>Use a built-in question or type your own below. In the deployed app, answers should come from the server-side AI configuration without asking visitors for keys.</p>
+        </div>
+        <div class="chat-warning">
+          <label class="inline-key">
+            <span>Provide API key to ask questions here</span>
+            <input id="chat_openai_api_key" type="password" placeholder="Paste OpenAI API key" />
+          </label>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="message" rows="3" placeholder="How's our pipeline looking for the energy sector this quarter?"></textarea>
+          <button type="submit">Analyze</button>
+        </form>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

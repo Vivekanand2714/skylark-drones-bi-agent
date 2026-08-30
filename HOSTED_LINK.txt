@@ -1,0 +1,6 @@
+Temporary public prototype URL generated on 2026-08-30:
+https://wide-times-own.loca.lt
+
+Notes:
+- This link depends on the local tunnel process staying alive on the development machine.
+- The local app is also running at http://127.0.0.1:8000
