@@ -5,7 +5,7 @@ from os import getenv
 class Settings:
     def __init__(self) -> None:
         self.openai_api_key: str = getenv("OPENAI_API_KEY", "")
-        self.openai_model: str = getenv("OPENAI_MODEL", "gpt-5-mini")
+        self.openai_model: str = getenv("OPENAI_MODEL", "gpt-4o-mini")
         self.monday_api_token: str = getenv("MONDAY_API_TOKEN", "")
         self.monday_api_version: str = getenv("MONDAY_API_VERSION", "2026-04")
         self.monday_deals_board_id: str = getenv("MONDAY_DEALS_BOARD_ID", "")

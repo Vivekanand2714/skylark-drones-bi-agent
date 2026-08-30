@@ -27,7 +27,7 @@ SYSTEM_PROMPT = dedent(
 class BIAgent:
     def __init__(self, config: RuntimeConfig) -> None:
         self.client = OpenAI(api_key=config.openai_api_key)
-        self.model = config.openai_model or "gpt-5-mini"
+        self.model = config.openai_model or "gpt-4o-mini"
 
     def _profile_text(self, bundle: WarehouseBundle) -> str:
         return json.dumps(bundle.profiles, indent=2)

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class RuntimeConfig(BaseModel):
     openai_api_key: Optional[str] = ""
-    openai_model: Optional[str] = "gpt-5-mini"
+    openai_model: Optional[str] = "gpt-4o-mini"
     monday_api_token: Optional[str] = ""
     monday_api_version: Optional[str] = "2026-04"
     deals_board_id: Optional[str] = ""

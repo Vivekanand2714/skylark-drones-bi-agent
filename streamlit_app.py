@@ -26,7 +26,7 @@ warehouse = WarehouseManager(cache_ttl_seconds=settings.cache_ttl_seconds)
 def resolve_config() -> RuntimeConfig:
     return RuntimeConfig(
         openai_api_key=st.session_state.get("openai_api_key", "") or settings.openai_api_key,
-        openai_model=st.session_state.get("openai_model", "gpt-5-mini") or settings.openai_model,
+        openai_model=st.session_state.get("openai_model", "gpt-4o-mini") or settings.openai_model,
         monday_api_token=st.session_state.get("monday_api_token", "") or settings.monday_api_token,
         monday_api_version=st.session_state.get("monday_api_version", "2026-04") or settings.monday_api_version,
         deals_board_id=st.session_state.get("deals_board_id", "") or settings.monday_deals_board_id,
@@ -132,7 +132,7 @@ with right:
     st.subheader("Advanced Override")
     st.caption("Optional. Use only if you want to override the default workspace or API key.")
     st.text_input("OpenAI API Key", key="openai_api_key", type="password")
-    st.text_input("OpenAI Model", key="openai_model", value="gpt-5-mini")
+    st.text_input("OpenAI Model", key="openai_model", value="gpt-4o-mini")
     st.text_input("monday API Token", key="monday_api_token", type="password")
     st.text_input("monday API Version", key="monday_api_version", value="2026-04")
     st.text_input("Deals Board ID", key="deals_board_id")
